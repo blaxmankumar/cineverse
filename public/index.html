@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineVerse — Discover Great Cinema</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0f;--bg2:#12121a;--bg3:#1a1a2e;--bg4:#1e1e32;--text:#f0f0f5;--text2:#9898b0;--text3:#5e5e78;--accent:#e50914;--accent2:#ff1a25;--gold:#f5c518;--green:#46d369;--border:rgba(255,255,255,0.06);--r:8px;--r2:16px;--font1:'Bebas Neue',sans-serif;--font2:'DM Sans',sans-serif;--t:0.3s cubic-bezier(0.4,0,0.2,1)}
+html{scroll-behavior:smooth}
+body{font-family:var(--font2);background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{cursor:pointer;border:none;font-family:inherit}input,textarea,select{font-family:inherit}img{display:block;max-width:100%}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--text3);border-radius:3px}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:64px;background:linear-gradient(180deg,rgba(10,10,15,0.95),rgba(10,10,15,0.7));backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:var(--t)}
+.nav.scrolled{background:rgba(10,10,15,0.98)}
+.nav-logo{font-family:var(--font1);font-size:28px;letter-spacing:3px;background:linear-gradient(135deg,var(--accent),#ff6b6b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-link{padding:8px 16px;border-radius:6px;font-size:14px;font-weight:500;color:var(--text2);background:none;transition:var(--t)}
+.nav-link:hover,.nav-link.active{color:var(--text);background:rgba(255,255,255,0.06)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.search-box{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:24px;padding:0 16px;height:38px;transition:var(--t)}
+.search-box:focus-within{border-color:var(--accent);background:rgba(229,9,20,0.06)}
+.search-box input{background:none;border:none;outline:none;color:var(--text);font-size:14px;width:180px}
+.search-box input::placeholder{color:var(--text3)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 20px;border-radius:6px;font-size:14px;font-weight:600;transition:var(--t)}
+.btn-p{background:var(--accent);color:#fff}.btn-p:hover{background:var(--accent2);box-shadow:0 0 20px rgba(229,9,20,0.3)}
+.btn-o{background:none;color:var(--text);border:1px solid rgba(255,255,255,0.12)}.btn-o:hover{background:rgba(255,255,255,0.06)}
+.btn-g{background:none;color:var(--text2);padding:8px 12px}.btn-g:hover{color:var(--text)}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#ff6b6b);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;cursor:pointer;border:2px solid transparent;transition:var(--t)}
+.avatar:hover{border-color:var(--accent)}
+
+/* DROPDOWN */
+.dropdown{position:absolute;top:60px;right:40px;background:var(--bg4);border:1px solid var(--border);border-radius:var(--r);padding:8px;min-width:200px;box-shadow:0 8px 32px rgba(0,0,0,0.4);display:none;z-index:1001}
+.dropdown.show{display:block;animation:fadeSlide .2s ease}
+.dd-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:6px;width:100%;background:none;color:var(--text2);font-size:14px;transition:var(--t)}
+.dd-item:hover{background:rgba(255,255,255,0.06);color:var(--text)}
+.dd-div{height:1px;background:var(--border);margin:6px 0}
+.dd-head{padding:10px 14px}.dd-name{font-weight:600;font-size:14px}.dd-email{font-size:12px;color:var(--text3)}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+.hero{position:relative;height:70vh;min-height:500px;display:flex;align-items:flex-end;padding:60px 40px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center top;transition:opacity 1s ease}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0%,rgba(10,10,15,0.3) 50%,rgba(10,10,15,0.5) 100%)}
+.hero-c{position:relative;z-index:2;max-width:600px}
+.hero-badge{display:inline-flex;padding:4px 12px;border-radius:4px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px}
+.hero-t{font-family:var(--font1);font-size:clamp(40px,6vw,72px);letter-spacing:2px;line-height:1;margin-bottom:16px}
+.hero-meta{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:14px;color:var(--text2)}
+.hero-meta .rb{display:inline-flex;align-items:center;gap:4px;background:rgba(245,197,24,0.15);color:var(--gold);padding:3px 8px;border-radius:4px;font-weight:600}
+.hero-meta .dot{width:4px;height:4px;border-radius:50%;background:var(--text3)}
+.hero-desc{font-size:16px;line-height:1.7;color:var(--text2);margin-bottom:24px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hero-acts{display:flex;gap:12px;flex-wrap:wrap}.hero-acts .btn{padding:12px 28px;font-size:15px}
+.hero-dots{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:10}
+.hdot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.3);border:none;transition:var(--t);cursor:pointer}
+.hdot.active{background:var(--accent);width:24px;border-radius:4px}
+
+/* MAIN */
+.main{padding-top:64px;min-height:100vh}
+.section{padding:48px 40px}
+.s-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.s-title{font-family:var(--font1);font-size:28px;letter-spacing:2px}.s-title span{color:var(--accent)}
+
+/* FILTERS */
+.filters{display:flex;align-items:center;gap:12px;padding:16px 40px;background:var(--bg2);border-bottom:1px solid var(--border);overflow-x:auto;flex-wrap:wrap}
+.chip{padding:7px 16px;border-radius:20px;font-size:13px;font-weight:500;background:rgba(255,255,255,0.04);color:var(--text2);border:1px solid var(--border);white-space:nowrap;transition:var(--t);cursor:pointer}
+.chip:hover{border-color:var(--text3);color:var(--text)}.chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.f-select{padding:7px 12px;border-radius:6px;font-size:13px;background:rgba(255,255,255,0.04);color:var(--text2);border:1px solid var(--border);outline:none;cursor:pointer}
+.f-select option{background:var(--bg4);color:var(--text)}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px}
+.card{position:relative;border-radius:var(--r2);overflow:hidden;cursor:pointer;transition:transform .4s cubic-bezier(.175,.885,.32,1.275),box-shadow .3s}
+.card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 20px 40px rgba(0,0,0,0.5)}
+.card img{width:100%;aspect-ratio:2/3;object-fit:cover;background:var(--bg3)}
+.card-ph{width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,var(--bg3),var(--bg4));display:flex;align-items:center;justify-content:center;font-family:var(--font1);font-size:18px;color:var(--text3);padding:20px;text-align:center;letter-spacing:1px}
+.card-ov{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,0.9) 0%,transparent 50%);opacity:0;transition:opacity .3s;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+.card:hover .card-ov{opacity:1}
+.card-t{font-weight:600;font-size:15px;margin-bottom:4px}
+.card-m{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:8px}
+.card-r{position:absolute;top:10px;left:10px;background:rgba(0,0,0,0.7);backdrop-filter:blur(10px);padding:4px 8px;border-radius:4px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:4px;color:var(--gold)}
+.card-w{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,0.6);backdrop-filter:blur(10px);border:none;color:#fff;display:flex;align-items:center;justify-content:center;opacity:0;transition:var(--t)}
+.card:hover .card-w{opacity:1}.card-w:hover{background:var(--accent)}
+.card-w.added{opacity:1;color:var(--accent);background:rgba(229,9,20,0.15)}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);display:none;align-items:flex-start;justify-content:center;padding:40px 20px;overflow-y:auto}
+.overlay.show{display:flex}
+.modal{background:var(--bg2);border-radius:var(--r2);width:100%;max-width:900px;overflow:hidden;position:relative;animation:modIn .4s cubic-bezier(.175,.885,.32,1.275);margin:auto 0}
+@keyframes modIn{from{opacity:0;transform:scale(.95) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.mod-close{position:absolute;top:16px;right:16px;z-index:10;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,0.6);backdrop-filter:blur(10px);border:none;color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;transition:var(--t)}
+.mod-close:hover{background:var(--accent)}
+.mod-bg{width:100%;aspect-ratio:16/8;background-size:cover;background-position:center;position:relative}
+.mod-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--bg2) 0%,transparent 60%)}
+.mod-body{padding:0 32px 32px;position:relative;margin-top:-60px;z-index:2}
+.mod-title{font-family:var(--font1);font-size:36px;letter-spacing:2px;line-height:1.1;margin-bottom:16px}
+.mod-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px;font-size:14px;color:var(--text2)}
+.mod-genre{padding:3px 10px;border-radius:4px;font-size:12px;font-weight:600;background:rgba(255,255,255,0.08);color:var(--text)}
+.mod-rb{display:inline-flex;align-items:center;gap:6px;background:rgba(245,197,24,0.15);color:var(--gold);padding:6px 14px;border-radius:6px;font-size:18px;font-weight:700}
+.mod-desc{font-size:15px;line-height:1.8;color:var(--text2);margin-bottom:24px}
+.mod-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.mod-d{padding:14px;background:rgba(255,255,255,0.03);border-radius:var(--r)}
+.mod-dl{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:4px}
+.mod-dv{font-size:14px;font-weight:500}
+.mod-acts{display:flex;gap:12px;margin-bottom:32px;flex-wrap:wrap}
+.trailer{margin-bottom:32px}.trailer-frame{width:100%;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000}
+.trailer-frame iframe{width:100%;height:100%;border:none}
+
+/* REVIEWS */
+.rev-sec h3,.sim-sec h3{font-family:var(--font1);font-size:22px;letter-spacing:1px;margin-bottom:16px}
+.rev-form{margin-bottom:24px}
+.stars-row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.stars-row label{font-size:14px;color:var(--text2)}
+.stars-input{display:flex;gap:2px}
+.star-b{background:none;border:none;font-size:24px;color:var(--text3);cursor:pointer;transition:color .15s;padding:2px}
+.star-b:hover,.star-b.on{color:var(--gold)}
+.rev-ta{width:100%;min-height:80px;padding:12px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:var(--r);color:var(--text);font-size:14px;resize:vertical;outline:none;transition:var(--t)}
+.rev-ta:focus{border-color:var(--accent)}.rev-ta::placeholder{color:var(--text3)}
+.rev-acts{display:flex;justify-content:flex-end;margin-top:10px}
+.rev-card{padding:16px;margin-bottom:12px;background:rgba(255,255,255,0.03);border-radius:var(--r);border:1px solid var(--border)}
+.rev-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.rev-user{display:flex;align-items:center;gap:10px}
+.rev-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.rev-name{font-weight:600;font-size:14px}.rev-date{font-size:12px;color:var(--text3)}
+.rev-rt{display:flex;align-items:center;gap:4px;color:var(--gold);font-size:14px;font-weight:600}
+.rev-txt{font-size:14px;line-height:1.7;color:var(--text2);margin-bottom:10px}
+.rev-help button{background:none;border:none;color:var(--text3);font-size:12px;display:flex;align-items:center;gap:4px;transition:var(--t)}
+.rev-help button:hover{color:var(--text)}
+.sim-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.sim-card{cursor:pointer;transition:transform .3s}.sim-card:hover{transform:scale(1.05)}
+.sim-poster{width:100%;aspect-ratio:2/3;border-radius:var(--r);object-fit:cover;background:var(--bg3)}
+.sim-t{font-size:12px;font-weight:500;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sim-r{font-size:11px;color:var(--gold)}
+
+/* AUTH */
+.auth-mod{max-width:420px;padding:40px;text-align:center}
+.auth-mod h2{font-family:var(--font1);font-size:32px;letter-spacing:2px;margin-bottom:8px}
+.auth-mod p{color:var(--text2);font-size:14px;margin-bottom:28px}
+.auth-form{text-align:left}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:13px;font-weight:500;color:var(--text2);margin-bottom:6px}
+.fi{width:100%;padding:11px 14px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:var(--r);color:var(--text);font-size:14px;outline:none;transition:var(--t)}
+.fi:focus{border-color:var(--accent);background:rgba(229,9,20,0.04)}
+.fi::placeholder{color:var(--text3)}
+.auth-sub{width:100%;padding:12px;margin-top:8px;font-size:15px}
+.auth-sw{margin-top:20px;font-size:14px;color:var(--text2)}
+.auth-sw a{color:var(--accent);font-weight:600;cursor:pointer}
+.auth-err{color:var(--accent);font-size:13px;margin-top:8px;text-align:center;display:none}
+.auth-demo{margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+.auth-demo p{font-size:12px;color:var(--text3);margin-bottom:8px}
+
+/* EMPTY */
+.empty{text-align:center;padding:80px 20px}
+.empty h3{font-size:20px;margin-bottom:8px}.empty p{color:var(--text2);font-size:14px}
+
+/* TOAST */
+.toast-c{position:fixed;bottom:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{padding:12px 20px;border-radius:var(--r);background:var(--bg4);border:1px solid var(--border);color:var(--text);font-size:14px;box-shadow:0 8px 32px rgba(0,0,0,0.4);animation:tUp .3s ease;display:flex;align-items:center;gap:8px}
+.toast.ok{border-color:var(--green)}.toast.err{border-color:var(--accent)}
+@keyframes tUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* FOOTER */
+.footer{padding:48px 40px 24px;border-top:1px solid var(--border);text-align:center;color:var(--text3);font-size:13px}
+.footer-logo{font-family:var(--font1);font-size:24px;letter-spacing:3px;color:var(--text3);margin-bottom:8px}
+.footer-stats{display:flex;justify-content:center;gap:32px;margin-bottom:16px}
+.fs-v{font-size:22px;font-weight:700;color:var(--text)}.fs-l{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text3)}
+
+/* SPINNER */
+.spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin:40px auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media(max-width:768px){
+.nav{padding:0 16px}.nav-links{display:none}.search-box input{width:120px}
+.hero{height:60vh;padding:40px 16px}.hero-t{font-size:36px}
+.section{padding:32px 16px}.filters{padding:12px 16px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.mod-body{padding:0 16px 24px}.mod-title{font-size:28px}.mod-details{grid-template-columns:1fr}
+.footer{padding:32px 16px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="navbar">
+  <div class="nav-logo" onclick="navigate('home')">CINEVERSE</div>
+  <div class="nav-links">
+    <button class="nav-link active" data-page="home" onclick="navigate('home')">🏠 Home</button>
+    <button class="nav-link" data-page="browse" onclick="navigate('browse')">🎬 Browse</button>
+    <button class="nav-link" data-page="watchlist" onclick="navigate('watchlist')">🔖 Watchlist</button>
+  </div>
+  <div class="nav-right">
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="Search movies..." onkeyup="handleSearch(event)">
+    </div>
+    <div id="authButtons">
+      <button class="btn btn-o" onclick="showAuth('register')">Sign Up</button><button class="btn btn-p" onclick="showAuth('login')">Sign In</button>
+    </div>
+    <div id="userSection" style="display:none">
+      <div class="avatar" id="userAvatar" onclick="toggleDropdown()"></div>
+    </div>
+  </div>
+</nav>
+
+<!-- USER DROPDOWN -->
+<div class="dropdown" id="dropdown">
+  <div class="dd-head">
+    <div class="dd-name" id="ddName"></div>
+    <div class="dd-email" id="ddEmail"></div>
+  </div>
+  <div class="dd-div"></div>
+  <button class="dd-item" onclick="navigate('watchlist');toggleDropdown()">🔖 My Watchlist</button>
+  <div class="dd-div"></div>
+  <button class="dd-item" onclick="logout()" style="color:var(--accent)">🚪 Sign Out</button>
+</div>
+
+<!-- MAIN -->
+<div class="main" id="app"></div>
+
+<!-- TOAST -->
+<div class="toast-c" id="toasts"></div>
+
+<!-- MOVIE DETAIL MODAL -->
+<div class="overlay" id="movieModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="overlay" id="authModal" onclick="if(event.target===this)closeAuth()">
+  <div class="modal auth-mod" id="authContent"></div>
+</div>
+
+<script>
+// =====================================================
+// STATE
+// =====================================================
+const S = {
+  user: null,
+  movies: [],
+  genres: [],
+  watchlist: [],
+  filter: { genre: 'All', sort: 'rating_desc', search: '' },
+  page: 'home',
+  heroIdx: 0,
+  heroTimer: null,
+  stats: { total_movies: 0, total_users: 0, total_reviews: 0 }
+};
+
+const API = '/api';
+
+// =====================================================
+// API HELPERS
+// =====================================================
+async function api(path, opts = {}) {
+  try {
+    const r = await fetch(API + path, {
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      ...opts,
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || 'Request failed');
+    return data;
+  } catch (e) {
+    throw e;
+  }
+}
+
+// =====================================================
+// TOAST
+// =====================================================
+function toast(msg, type = 'ok') {
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = type === 'ok' ? '✓ ' + msg : '✕ ' + msg;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+}
+
+// =====================================================
+// AUTH
+// =====================================================
+function showAuth(mode = 'login') {
+  const isLogin = mode === 'login';
+  document.getElementById('authContent').innerHTML = `
+    <h2>${isLogin ? 'WELCOME BACK' : 'JOIN CINEVERSE'}</h2>
+    <p>${isLogin ? 'Sign in to rate movies and build your watchlist' : 'Create your account and start your movie journey'}</p>
+    <form class="auth-form" onsubmit="handleAuth(event, '${mode}')">
+      ${!isLogin ? '<div class="fg"><label>Username</label><input class="fi" name="username" placeholder="Choose a username" required></div><div class="fg"><label>Display Name</label><input class="fi" name="display_name" placeholder="Your display name"></div>' : ''}
+      <div class="fg"><label>Email</label><input class="fi" name="email" type="email" placeholder="you@example.com" required></div>
+      <div class="fg"><label>Password</label><input class="fi" name="password" type="password" placeholder="••••••••" required minlength="6"></div>
+      <div class="auth-err" id="authErr"></div>
+      <button type="submit" class="btn btn-p auth-sub">${isLogin ? 'Sign In' : 'Create Account'}</button>
+    </form>
+    <div class="auth-sw">${isLogin ? "Don't have an account? " : 'Already have an account? '}<a onclick="showAuth('${isLogin ? 'register' : 'login'}')">${isLogin ? 'Sign Up' : 'Sign In'}</a></div>
+    <div class="auth-demo"><p>Demo: max@example.com / password123</p></div>
+  `;
+  document.getElementById('authModal').classList.add('show');
+}
+
+function closeAuth() { document.getElementById('authModal').classList.remove('show'); }
+
+async function handleAuth(e, mode) {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const body = Object.fromEntries(f);
+  const errEl = document.getElementById('authErr');
+  try {
+    const data = await api(`/auth/${mode}`, { method: 'POST', body });
+    S.user = data.user;
+    updateUserUI();
+    closeAuth();
+    toast(mode === 'login' ? 'Welcome back!' : 'Account created!');
+    if (S.page === 'watchlist') loadWatchlist();
+  } catch (e) {
+    errEl.style.display = 'block';
+    errEl.textContent = e.message;
+  }
+}
+
+async function checkAuth() {
+  try {
+    const data = await api('/auth/me');
+    S.user = data.user;
+    updateUserUI();
+  } catch (e) { /* not logged in */ }
+}
+
+async function logout() {
+  await api('/auth/logout', { method: 'POST' }).catch(() => {});
+  S.user = null;
+  S.watchlist = [];
+  updateUserUI();
+  toggleDropdown();
+  navigate('home');
+  toast('Signed out');
+}
+
+function updateUserUI() {
+  if (S.user) {
+    document.getElementById('authButtons').style.display = 'none';
+    document.getElementById('userSection').style.display = 'block';
+    document.getElementById('userAvatar').textContent = (S.user.display_name || S.user.username)[0].toUpperCase();
+    document.getElementById('ddName').textContent = S.user.display_name || S.user.username;
+    document.getElementById('ddEmail').textContent = S.user.email;
+  } else {
+    document.getElementById('authButtons').style.display = 'block';
+    document.getElementById('userSection').style.display = 'none';
+  }
+}
+
+function toggleDropdown() {
+  document.getElementById('dropdown').classList.toggle('show');
+}
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.avatar') && !e.target.closest('.dropdown'))
+    document.getElementById('dropdown').classList.remove('show');
+});
+
+// =====================================================
+// NAVIGATION
+// =====================================================
+function navigate(page) {
+  S.page = page;
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.toggle('active', l.dataset.page === page));
+  clearInterval(S.heroTimer);
+  
+  switch(page) {
+    case 'home': renderHome(); break;
+    case 'browse': renderBrowse(); break;
+    case 'watchlist': renderWatchlist(); break;
+  }
+  window.scrollTo(0, 0);
+}
+
+// =====================================================
+// HOME PAGE
+// =====================================================
+async function renderHome() {
+  const app = document.getElementById('app');
+  app.innerHTML = '<div class="spinner"></div>';
+  
+  try {
+    const [moviesData, genres, stats] = await Promise.all([
+      api('/movies?limit=30&sort=rating_desc'),
+      api('/genres'),
+      api('/stats')
+    ]);
+    S.movies = moviesData.movies;
+    S.genres = genres;
+    S.stats = stats;
+    
+    const featured = S.movies.slice(0, 5);
+    const topRated = S.movies.slice(0, 10);
+    const byGenre = {};
+    S.movies.forEach(m => { if (!byGenre[m.genre]) byGenre[m.genre] = []; byGenre[m.genre].push(m); });
+    
+    app.innerHTML = `
+      <!-- HERO -->
+      <div class="hero" id="heroSection">
+        <div class="hero-bg" id="heroBg" style="background-image:url('${featured[0]?.backdrop_url || ''}')"></div>
+        <div class="hero-c" id="heroContent"></div>
+        <div class="hero-dots" id="heroDots">
+          ${featured.map((_, i) => `<button class="hdot ${i === 0 ? 'active' : ''}" onclick="setHero(${i})"></button>`).join('')}
+        </div>
+      </div>
+      
+      <!-- TOP RATED -->
+      <div class="section">
+        <div class="s-head">
+          <div class="s-title">TOP <span>RATED</span></div>
+          <button class="btn btn-g" onclick="navigate('browse')">View All →</button>
+        </div>
+        <div class="grid">${topRated.map(movieCard).join('')}</div>
+      </div>
+      
+      <!-- BY GENRE -->
+      ${Object.entries(byGenre).map(([genre, movies]) => `
+        <div class="section">
+          <div class="s-head">
+            <div class="s-title">${genre.toUpperCase()}</div>
+          </div>
+          <div class="grid">${movies.slice(0, 5).map(movieCard).join('')}</div>
+        </div>
+      `).join('')}
+      
+      <!-- FOOTER -->
+      <div class="footer">
+        <div class="footer-logo">CINEVERSE</div>
+        <div class="footer-stats">
+          <div><div class="fs-v">${S.stats.total_movies}</div><div class="fs-l">Movies</div></div>
+          <div><div class="fs-v">${S.stats.total_users}</div><div class="fs-l">Users</div></div>
+          <div><div class="fs-v">${S.stats.total_reviews}</div><div class="fs-l">Reviews</div></div>
+        </div>
+        <p>Built with ❤️ for movie lovers • CineVerse ${new Date().getFullYear()}</p>
+      </div>
+    `;
+    
+    setHero(0);
+    S.heroTimer = setInterval(() => {
+      S.heroIdx = (S.heroIdx + 1) % featured.length;
+      setHero(S.heroIdx);
+    }, 6000);
+    
+  } catch (e) {
+    app.innerHTML = `<div class="empty"><h3>Connection Error</h3><p>${e.message}</p><button class="btn btn-p" style="margin-top:16px" onclick="renderHome()">Retry</button></div>`;
+  }
+}
+
+function setHero(idx) {
+  S.heroIdx = idx;
+  const m = S.movies[idx];
+  if (!m) return;
+  
+  document.getElementById('heroBg').style.backgroundImage = `url('${m.backdrop_url || m.poster_url || ''}')`;
+  document.getElementById('heroContent').innerHTML = `
+    <div class="hero-badge">★ FEATURED</div>
+    <div class="hero-t">${m.title}</div>
+    <div class="hero-meta">
+      <span class="rb">★ ${m.rating}</span>
+      <span class="dot"></span>
+      <span>${m.release_year}</span>
+      <span class="dot"></span>
+      <span>${m.genre}</span>
+      <span class="dot"></span>
+      <span>${m.duration_minutes} min</span>
+    </div>
+    <div class="hero-desc">${m.description || ''}</div>
+    <div class="hero-acts">
+      <button class="btn btn-p" onclick="openMovie(${m.id})">▶ Details</button>
+      ${S.user ? `<button class="btn btn-o" onclick="toggleWatchlist(${m.id}, event)">🔖 Watchlist</button>` : ''}
+    </div>
+  `;
+  
+  document.querySelectorAll('.hdot').forEach((d, i) => d.classList.toggle('active', i === idx));
+}
+
+// =====================================================
+// BROWSE PAGE
+// =====================================================
+async function renderBrowse() {
+  const app = document.getElementById('app');
+  app.innerHTML = '<div class="spinner"></div>';
+  
+  try {
+    if (!S.genres.length) S.genres = await api('/genres');
+    
+    app.innerHTML = `
+      <div class="filters" id="filtersBar">
+        <button class="chip ${S.filter.genre === 'All' ? 'active' : ''}" onclick="setFilter('genre','All')">All</button>
+        ${S.genres.map(g => `<button class="chip ${S.filter.genre === g ? 'active' : ''}" onclick="setFilter('genre','${g}')">${g}</button>`).join('')}
+        <select class="f-select" onchange="setFilter('sort', this.value)">
+          <option value="rating_desc" ${S.filter.sort==='rating_desc'?'selected':''}>Rating ↓</option>
+          <option value="rating_asc" ${S.filter.sort==='rating_asc'?'selected':''}>Rating ↑</option>
+          <option value="year_desc" ${S.filter.sort==='year_desc'?'selected':''}>Newest</option>
+          <option value="year_asc" ${S.filter.sort==='year_asc'?'selected':''}>Oldest</option>
+          <option value="title_asc" ${S.filter.sort==='title_asc'?'selected':''}>A-Z</option>
+        </select>
+      </div>
+      <div class="section">
+        <div class="s-head">
+          <div class="s-title" id="browseTitle">${S.filter.genre === 'All' ? 'ALL <span>MOVIES</span>' : S.filter.genre.toUpperCase()}</div>
+          <div id="movieCount" style="color:var(--text2);font-size:14px"></div>
+        </div>
+        <div class="grid" id="movieGrid"><div class="spinner"></div></div>
+      </div>
+      <div class="footer">
+        <div class="footer-logo">CINEVERSE</div>
+        <p>Built with ❤️ for movie lovers</p>
+      </div>
+    `;
+    
+    await loadMovies();
+  } catch (e) {
+    app.innerHTML = `<div class="empty"><h3>Error</h3><p>${e.message}</p></div>`;
+  }
+}
+
+async function loadMovies() {
+  const grid = document.getElementById('movieGrid');
+  if (!grid) return;
+  grid.innerHTML = '<div class="spinner"></div>';
+  
+  const params = new URLSearchParams({ sort: S.filter.sort, limit: 30 });
+  if (S.filter.genre !== 'All') params.set('genre', S.filter.genre);
+  if (S.filter.search) params.set('search', S.filter.search);
+  
+  const data = await api(`/movies?${params}`);
+  S.movies = data.movies;
+  
+  document.getElementById('movieCount').textContent = `${data.total} movies`;
+  grid.innerHTML = data.movies.length ? data.movies.map(movieCard).join('') : '<div class="empty"><h3>No movies found</h3><p>Try a different filter</p></div>';
+}
+
+function setFilter(key, val) {
+  S.filter[key] = val;
+  if (S.page === 'browse') {
+    document.querySelectorAll('.chip').forEach(c => {
+      if (key === 'genre') c.classList.toggle('active', c.textContent === val);
+    });
+    const t = document.getElementById('browseTitle');
+    if (t) t.innerHTML = val === 'All' ? 'ALL <span>MOVIES</span>' : val.toUpperCase();
+    loadMovies();
+  } else {
+    navigate('browse');
+  }
+}
+
+function handleSearch(e) {
+  if (e.key === 'Enter') {
+    S.filter.search = e.target.value;
+    if (S.page !== 'browse') navigate('browse');
+    else loadMovies();
+  }
+}
+
+// =====================================================
+// MOVIE CARD
+// =====================================================
+function movieCard(m) {
+  const inWl = m.in_watchlist;
+  return `
+    <div class="card" onclick="openMovie(${m.id})">
+      ${m.poster_url ? `<img src="${m.poster_url}" alt="${m.title}" loading="lazy" onerror="this.outerHTML='<div class=card-ph>${m.title}</div>'">` : `<div class="card-ph">${m.title}</div>`}
+      <div class="card-r">★ ${m.rating}</div>
+      ${S.user ? `<button class="card-w ${inWl ? 'added' : ''}" onclick="toggleWatchlist(${m.id}, event)" title="${inWl ? 'Remove from' : 'Add to'} watchlist">${inWl ? '✓' : '+'}</button>` : ''}
+      <div class="card-ov">
+        <div class="card-t">${m.title}</div>
+        <div class="card-m"><span>${m.release_year}</span> • <span>${m.genre}</span> • <span>${m.duration_minutes}m</span></div>
+      </div>
+    </div>`;
+}
+
+// =====================================================
+// MOVIE DETAIL MODAL
+// =====================================================
+async function openMovie(id) {
+  const modal = document.getElementById('movieModal');
+  const content = document.getElementById('modalContent');
+  modal.classList.add('show');
+  content.innerHTML = '<div style="padding:60px"><div class="spinner"></div></div>';
+  document.body.style.overflow = 'hidden';
+  
+  try {
+    const data = await api(`/movies/${id}`);
+    const m = data.movie;
+    const reviews = data.reviews || [];
+    const similar = data.similar || [];
+    const inWl = data.in_watchlist;
+    const userReview = data.user_review;
+    
+    content.innerHTML = `
+      <button class="mod-close" onclick="closeModal()">✕</button>
+      ${m.backdrop_url ? `<div class="mod-bg" style="background-image:url('${m.backdrop_url}')"></div>` : '<div style="height:40px"></div>'}
+      <div class="mod-body">
+        <div class="mod-title">${m.title}</div>
+        <div class="mod-meta">
+          <span class="mod-rb">★ ${m.rating}</span>
+          <span class="mod-genre">${m.genre}</span>
+          <span>${m.release_year}</span>
+          <span>•</span>
+          <span>${m.duration_minutes} min</span>
+          <span>•</span>
+          <span>${m.language}</span>
+          ${m.vote_count ? `<span>• ${(m.vote_count/1000).toFixed(0)}K votes</span>` : ''}
+        </div>
+        
+        <div class="mod-desc">${m.description || 'No description available.'}</div>
+        
+        <div class="mod-details">
+          <div class="mod-d"><div class="mod-dl">Director</div><div class="mod-dv">${m.director}</div></div>
+          <div class="mod-d"><div class="mod-dl">Cast</div><div class="mod-dv">${m.cast_members || 'N/A'}</div></div>
+          ${m.budget_millions ? `<div class="mod-d"><div class="mod-dl">Budget</div><div class="mod-dv">$${m.budget_millions}M</div></div>` : ''}
+          ${m.box_office_millions ? `<div class="mod-d"><div class="mod-dl">Box Office</div><div class="mod-dv">$${m.box_office_millions}M</div></div>` : ''}
+        </div>
+        
+        <div class="mod-acts">
+          ${S.user ? `<button class="btn ${inWl ? 'btn-o' : 'btn-p'}" onclick="toggleWatchlist(${m.id}, event, true)" id="wlBtn${m.id}">${inWl ? '✓ In Watchlist' : '+ Add to Watchlist'}</button>` : `<button class="btn btn-p" onclick="closeModal();showAuth('login')">Sign in to Rate & Save</button>`}
+        </div>
+        
+        ${m.trailer_url ? `
+        <div class="trailer">
+          <h3 style="font-family:var(--font1);font-size:22px;letter-spacing:1px;margin-bottom:16px">TRAILER</h3>
+          <div class="trailer-frame"><iframe src="${m.trailer_url}" allowfullscreen allow="accelerometer;autoplay;encrypted-media;gyroscope;picture-in-picture"></iframe></div>
+        </div>` : ''}
+        
+        <!-- REVIEWS -->
+        <div class="rev-sec">
+          <h3>REVIEWS (${reviews.length})</h3>
+          
+          ${S.user ? `
+          <div class="rev-form" id="reviewForm">
+            <div class="stars-row">
+              <label>Your Rating:</label>
+              <div class="stars-input" id="starsInput">
+                ${[1,2,3,4,5,6,7,8,9,10].map(n => `<button class="star-b ${userReview && userReview.rating >= n ? 'on' : ''}" onclick="setRating(${n})" data-n="${n}">★</button>`).join('')}
+              </div>
+              <span id="ratingDisplay" style="color:var(--gold);font-weight:600;font-size:14px">${userReview ? userReview.rating + '/10' : ''}</span>
+            </div>
+            <textarea class="rev-ta" id="reviewText" placeholder="Write your review...">${userReview ? userReview.review_text : ''}</textarea>
+            <div class="rev-acts">
+              <button class="btn btn-p" onclick="submitReview(${m.id})">Submit Review</button>
+            </div>
+          </div>` : ''}
+          
+          ${reviews.map(r => `
+          <div class="rev-card">
+            <div class="rev-head">
+              <div class="rev-user">
+                <div class="rev-av">${(r.display_name || r.username)[0].toUpperCase()}</div>
+                <div>
+                  <div class="rev-name">${r.display_name || r.username}</div>
+                  <div class="rev-date">${new Date(r.created_at).toLocaleDateString()}</div>
+                </div>
+              </div>
+              <div class="rev-rt">★ ${r.rating}/10</div>
+            </div>
+            ${r.review_text ? `<div class="rev-txt">${r.review_text}</div>` : ''}
+            <div class="rev-help">
+              <button onclick="markHelpful(${r.id}, this)">👍 Helpful (${r.helpful_count})</button>
+            </div>
+          </div>`).join('')}
+          
+          ${!reviews.length && !S.user ? '<p style="color:var(--text3);font-size:14px">No reviews yet. Sign in to be the first!</p>' : ''}
+          ${!reviews.length && S.user ? '<p style="color:var(--text3);font-size:14px">No reviews yet. Be the first to review!</p>' : ''}
+        </div>
+        
+        <!-- SIMILAR -->
+        ${similar.length ? `
+        <div class="sim-sec">
+          <h3>SIMILAR MOVIES</h3>
+          <div class="sim-grid">
+            ${similar.map(s => `
+            <div class="sim-card" onclick="openMovie(${s.id})">
+              ${s.poster_url ? `<img class="sim-poster" src="${s.poster_url}" alt="${s.title}" loading="lazy">` : `<div class="sim-poster" style="display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text3);padding:8px;text-align:center">${s.title}</div>`}
+              <div class="sim-t">${s.title}</div>
+              <div class="sim-r">★ ${s.rating} • ${s.release_year}</div>
+            </div>`).join('')}
+          </div>
+        </div>` : ''}
+      </div>
+    `;
+  } catch (e) {
+    content.innerHTML = `<div style="padding:60px;text-align:center"><h3>Error loading movie</h3><p style="color:var(--text2)">${e.message}</p><button class="btn btn-p" style="margin-top:16px" onclick="closeModal()">Close</button></div>`;
+  }
+}
+
+function closeModal() {
+  document.getElementById('movieModal').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+// =====================================================
+// RATING & REVIEWS
+// =====================================================
+let currentRating = 0;
+function setRating(n) {
+  currentRating = n;
+  document.querySelectorAll('.star-b').forEach(b => b.classList.toggle('on', parseInt(b.dataset.n) <= n));
+  document.getElementById('ratingDisplay').textContent = n + '/10';
+}
+
+async function submitReview(movieId) {
+  if (!currentRating) { toast('Please select a rating', 'err'); return; }
+  try {
+    await api(`/movies/${movieId}/reviews`, {
+      method: 'POST',
+      body: { rating: currentRating, review_text: document.getElementById('reviewText').value }
+    });
+    toast('Review submitted!');
+    openMovie(movieId); // Refresh
+  } catch (e) { toast(e.message, 'err'); }
+}
+
+async function markHelpful(reviewId, btn) {
+  try {
+    await api(`/reviews/${reviewId}/helpful`, { method: 'POST' });
+    const t = btn.textContent;
+    const n = parseInt(t.match(/\d+/)[0]) + 1;
+    btn.textContent = `👍 Helpful (${n})`;
+  } catch (e) { /* ignore */ }
+}
+
+// =====================================================
+// WATCHLIST
+// =====================================================
+async function toggleWatchlist(movieId, event, isModal = false) {
+  if (event) event.stopPropagation();
+  if (!S.user) { showAuth('login'); return; }
+  
+  try {
+    // Check if in watchlist
+    const btn = isModal ? document.getElementById(`wlBtn${movieId}`) : event?.target;
+    const isAdded = btn?.classList.contains('added') || btn?.textContent.includes('✓');
+    
+    if (isAdded) {
+      await api(`/watchlist/${movieId}`, { method: 'DELETE' });
+      if (btn) {
+        btn.classList.remove('added');
+        btn.textContent = isModal ? '+ Add to Watchlist' : '+';
+        if (isModal) { btn.className = 'btn btn-p'; }
+      }
+      toast('Removed from watchlist');
+    } else {
+      await api(`/watchlist/${movieId}`, { method: 'POST' });
+      if (btn) {
+        btn.classList.add('added');
+        btn.textContent = isModal ? '✓ In Watchlist' : '✓';
+        if (isModal) { btn.className = 'btn btn-o'; }
+      }
+      toast('Added to watchlist!');
+    }
+  } catch (e) { toast(e.message, 'err'); }
+}
+
+async function renderWatchlist() {
+  const app = document.getElementById('app');
+  
+  if (!S.user) {
+    app.innerHTML = `
+      <div class="empty">
+        <h3 style="font-size:24px;margin-bottom:12px">🔖 Your Watchlist</h3>
+        <p style="margin-bottom:20px">Sign in to save movies to your watchlist</p>
+        <button class="btn btn-p" onclick="showAuth('login')">Sign In</button>
+      </div>`;
+    return;
+  }
+  
+  app.innerHTML = '<div class="spinner"></div>';
+  try {
+    const movies = await api('/watchlist');
+    app.innerHTML = `
+      <div class="section">
+        <div class="s-head">
+          <div class="s-title">MY <span>WATCHLIST</span></div>
+          <div style="color:var(--text2);font-size:14px">${movies.length} movies</div>
+        </div>
+        ${movies.length ? `<div class="grid">${movies.map(m => { m.in_watchlist = true; return movieCard(m); }).join('')}</div>` : `
+        <div class="empty">
+          <h3>Your watchlist is empty</h3>
+          <p>Browse movies and add them to your watchlist</p>
+          <button class="btn btn-p" style="margin-top:16px" onclick="navigate('browse')">Browse Movies</button>
+        </div>`}
+      </div>
+      <div class="footer"><div class="footer-logo">CINEVERSE</div><p>Built with ❤️ for movie lovers</p></div>
+    `;
+  } catch (e) {
+    app.innerHTML = `<div class="empty"><h3>Error</h3><p>${e.message}</p></div>`;
+  }
+}
+
+// =====================================================
+// SCROLL EFFECTS
+// =====================================================
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Close modals on escape
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeModal();
+    closeAuth();
+  }
+});
+
+// =====================================================
+// INIT
+// =====================================================
+async function init() {
+  await checkAuth();
+  navigate('home');
+}
+
+init();
+</script>
+</body>
+</html>
