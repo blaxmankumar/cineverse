@@ -478,7 +478,7 @@ mysql -h <RDS-ENDPOINT> -u cineverse_admin -p -e "SELECT 1;"
 
 This project is part of a full YouTube tutorial: **"Deploy a Production Web App on AWS (VPC + ALB + ASG + RDS + HTTPS)"**
 
-Watch the full walkthrough: [YouTube Link]
+Watch the full walkthrough: https://youtu.be/bfLCLPXiePk
 
 ---
 
